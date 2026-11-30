@@ -38,11 +38,14 @@ docker compose --profile cluster up -d
 docker compose down
 ```
 
-> 💡 **国内网络加速构建提示**：若构建镜像时拉取 PyPI 或 npm 较慢，可传入镜像源参数：
+首次构建会下载 Chromium、系统依赖和 Python 依赖。如果官方源较慢，可以在 `.env` 中设置 `APT_MIRROR=https://mirrors.ustc.edu.cn` 和 `UV_INDEX_URL=https://mirrors.ustc.edu.cn/pypi/simple`，然后运行 `./deploy.sh`。APT 镜像地址应同时提供 `/debian` 和 `/debian-security`。Python 依赖仍按 `uv.lock` 中的版本和哈希安装。
+
+也可以只为这一次构建指定镜像源，并查看各阶段日志。
+
 > ```bash
-> docker compose build \
->   --build-arg UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple \
->   --build-arg NPM_REGISTRY=https://registry.npmmirror.com
+> APT_MIRROR=https://mirrors.ustc.edu.cn \
+> UV_INDEX_URL=https://mirrors.ustc.edu.cn/pypi/simple \
+> docker compose --progress plain build console
 > ```
 
 ---
