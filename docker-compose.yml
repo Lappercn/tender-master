@@ -28,6 +28,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        APT_MIRROR: ${APT_MIRROR:-}
+        UV_INDEX_URL: ${UV_INDEX_URL:-}
     image: tender-master:latest
     container_name: tender-master-console
     restart: unless-stopped
